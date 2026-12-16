@@ -25,6 +25,8 @@ fail=0
 t() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fail=1; fi; }
 
 out=$(bash install.sh 2>&1) || { echo "$out"; echo "FAIL install.sh exited with an error"; exit 1; }
+# used inside the quoted checks below, ShellCheck does not see it
+# shellcheck disable=SC2034
 STUB="$HOME/snap/telegram-desktop/common/webkit6-block/libwebkitgtk-6.0.so.4"
 D="$HOME/.local/share/applications/telegram-desktop_telegram-desktop.desktop"
 t "stub is built"                      '[ -x "$STUB" ]'
