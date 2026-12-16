@@ -1,0 +1,17 @@
+#!/bin/bash
+# Starts the snap telegram-desktop with a working WebView (Mini Apps).
+#
+# Problem: the snap binary is linked with GTK 3, but the WebView helper process (the same
+# binary started with -webviewhelper) loads libwebkitgtk-6.0 (GTK 4) first and dies with
+# "GTK 2/3 symbols detected" -> "Could not initialize WebView".
+#
+# Fix: a broken libwebkitgtk-6.0.so.4 stub in $SNAP_USER_COMMON/webkit6-block makes that
+# dlopen() fail, so Telegram falls back to libwebkit2gtk-4.1 (GTK 3). snap-confine drops an
+# outer LD_LIBRARY_PATH, so the variable is set inside the sandbox with `snap run --shell`.
+#
+# Undo: run rollback.sh from the repo.
+
+unset ELECTRON_RUN_AS_NODE
+exec /usr/bin/snap run --shell telegram-desktop -c \
+  'export LD_LIBRARY_PATH="$SNAP_USER_COMMON/webkit6-block:$LD_LIBRARY_PATH"; exec "$SNAP/usr/bin/telegram-desktop" "$@"' \
+  telegram-desktop "$@"

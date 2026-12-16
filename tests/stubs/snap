@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Stand-in for `snap` so the tests need no snapd: only "snap list telegram-desktop" is used.
+if [ "${1:-}" = list ] && [ "${2:-}" = telegram-desktop ]; then
+  echo "Name              Version  Rev   Tracking       Publisher           Notes"
+  echo "telegram-desktop  0.0.0    9999  latest/stable  telegram-desktop**  -"
+  exit 0
+fi
+exit 1
