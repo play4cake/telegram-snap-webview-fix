@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="111" height="20" viewBox="0 0 111 20" role="img" aria-label="Ubuntu 26.04">
+  <title>Ubuntu 26.04</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="89" height="20" fill="#E95420"/>
+  <rect x="4" y="4.5" width="14" height="11" rx="1.6" fill="none" stroke="#ffffff" stroke-width="1.3"/><path d="M4 7.6 H18" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="66.5" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="75" lengthAdjust="spacingAndGlyphs">Ubuntu 26.04</text>
+</svg>

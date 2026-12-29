@@ -1,13 +1,17 @@
 <p align="center"><img src="docs/banner.png" alt="telegram-snap-webview-fix" width="100%"></p>
 
-<p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
-
 <p align="center">
-  <img src="https://img.shields.io/badge/Ubuntu-26.04-E95420?logo=ubuntu&logoColor=white" alt="Ubuntu 26.04">
-  <img src="https://img.shields.io/badge/snap-telegram--desktop-2AABEE?logo=telegram&logoColor=white" alt="snap telegram-desktop">
-  <img src="https://img.shields.io/badge/bash-5+-4EAA25?logo=gnubash&logoColor=white" alt="bash 5+">
-  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
+  <a href="https://github.com/play4cake/telegram-snap-webview-fix/releases"><img src="https://img.shields.io/github/v/release/play4cake/telegram-snap-webview-fix?style=flat-square&amp;color=7cc4ff&amp;labelColor=1a2740" alt="Release"></a>
+  <a href="https://github.com/play4cake/telegram-snap-webview-fix/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/play4cake/telegram-snap-webview-fix/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=1a2740" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/telegram-snap-webview-fix?style=flat-square&amp;color=8fa6c8&amp;labelColor=1a2740" alt="License: MIT"></a>
+  <img src="docs/badges/ubuntu.svg" alt="Ubuntu 26.04">
+  <img src="docs/badges/snap.svg" alt="snap telegram-desktop">
+  <img src="docs/badges/bash.svg" alt="bash 5+">
+  <img src="docs/badges/no-sudo.svg" alt="Home folder only, no sudo">
+  <img src="docs/badges/undo.svg" alt="One command to undo">
 </p>
+
+<p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
 
 <a id="contents"></a>
 
@@ -59,6 +63,8 @@ Two details:
 - snap-confine is setuid and **drops** an outer `LD_LIBRARY_PATH`, so the launcher sets it inside the sandbox with `snap run --shell`.
 - Inside the snap `$HOME` is `~/snap/telegram-desktop/<rev>`, so the stub lives in `~/snap/telegram-desktop/common`, which survives snap updates.
 
+<p align="center"><img src="docs/fix-in-detail.png" alt="The whole path: menu entry, launcher, snap run --shell, library path, telegram-desktop, the webview helper, the search for WebKit; without the fix an empty window, with the fix libwebkit2gtk-4.1 and a working Mini App" width="100%"></p>
+
 <a id="en-install"></a>
 ## 🚀 Install
 
@@ -90,6 +96,8 @@ pgrep -af 'webkit2gtk-4.1/WebKit'               # WebKit processes while a Mini 
 
 Open any Mini App. `--check` tells you if the stub, the launcher and the menu entry are in place.
 
+<p align="center"><img src="docs/terminal-install.svg" alt="Terminal (drawing): install.sh builds the stub, installs the launcher and the menu entry, moves the autostart; --check reports three times ok; no GTK 2/3 errors in the journal" width="90%"><br><sub>The home folder is shortened to <code>~</code>, the snap revision is an example</sub></p>
+
 <a id="en-undo"></a>
 ## ↩️ Undo
 
@@ -98,6 +106,8 @@ bash rollback.sh
 ```
 
 Removes everything `install.sh` added. The snap itself is never touched.
+
+<p align="center"><img src="docs/terminal-rollback.svg" alt="Terminal (drawing): rollback.sh lists the removed files; --check then reports FAIL for the stub, the launcher and the menu entry" width="90%"></p>
 
 <a id="en-limits"></a>
 ## ⚠️ Limits
@@ -148,11 +158,15 @@ Mini App (боты, кошельки, игры) в **snap**-версии Telegra
 
 Права snap, рендер через CPU, XWayland и `GTK_MODULES=` **не помогают**: падение происходит при загрузке библиотек, до любой отрисовки.
 
+<p align="center"><img src="docs/preview-how.png" alt="Как работает фикс" width="100%"></p>
+
 **Решение:** подставить впереди «сломанную» `libwebkitgtk-6.0.so.4`. Она зависит от несуществующей библиотеки, `dlopen()` падает, и Telegram переходит на `libwebkit2gtk-4.1`, которая уже есть внутри snap.
 
 Две тонкости:
 - snap-confine — setuid и **выбрасывает** внешний `LD_LIBRARY_PATH`, поэтому обёртка задаёт его внутри песочницы через `snap run --shell`.
 - Внутри snap `$HOME` — это `~/snap/telegram-desktop/<ревизия>`, поэтому заглушка лежит в `~/snap/telegram-desktop/common`: путь не меняется при обновлениях.
+
+<p align="center"><img src="docs/fix-in-detail.png" alt="Весь путь: ярлык, обёртка, snap run --shell, путь к библиотекам, telegram-desktop, помощник webview, поиск WebKit; без фикса — пустое окно, с фиксом — libwebkit2gtk-4.1 и рабочий Mini App" width="100%"></p>
 
 <a id="ru-install"></a>
 ## 🚀 Установка
@@ -185,6 +199,8 @@ pgrep -af 'webkit2gtk-4.1/WebKit'               # процессы WebKit при
 
 Откройте любой Mini App. `--check` скажет, на месте ли заглушка, обёртка и ярлык.
 
+<p align="center"><img src="docs/terminal-install.svg" alt="Терминал (рисунок): install.sh собирает заглушку, ставит обёртку и ярлык, переносит автозапуск; --check три раза отвечает ok; в журнале нет ошибок GTK 2/3" width="90%"><br><sub>Домашняя папка сокращена до <code>~</code>, ревизия snap — пример</sub></p>
+
 <a id="ru-undo"></a>
 ## ↩️ Откат
 
@@ -193,6 +209,8 @@ bash rollback.sh
 ```
 
 Убирает всё, что добавил `install.sh`. Сам snap не затрагивается.
+
+<p align="center"><img src="docs/terminal-rollback.svg" alt="Терминал (рисунок): rollback.sh перечисляет удалённые файлы; --check после этого пишет FAIL про заглушку, обёртку и ярлык" width="90%"></p>
 
 <a id="ru-limits"></a>
 ## ⚠️ Ограничения

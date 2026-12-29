@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="395" viewBox="0 0 980 395">
+  <!-- Animated terminal: output as printed by rollback.sh and the check mode of install.sh, the home folder is shortened to ~, the snap revision is invented. With prefers-reduced-motion everything is shown at once -->
+  <style>
+    .s { animation-duration: 14s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; animation-fill-mode: both; }
+    .s1 { animation-name: k1; } @keyframes k1 { 0% { opacity: 0; } 3% { opacity: 1; } 97% { opacity: 0; } }
+    .s2 { animation-name: k2; } @keyframes k2 { 0% { opacity: 0; } 15% { opacity: 1; } 97% { opacity: 0; } }
+    .s3 { animation-name: k3; } @keyframes k3 { 0% { opacity: 0; } 35% { opacity: 1; } 97% { opacity: 0; } }
+    .s4 { animation-name: k4; } @keyframes k4 { 0% { opacity: 0; } 45% { opacity: 1; } 97% { opacity: 0; } }
+    .s5 { animation-name: k5; } @keyframes k5 { 0% { opacity: 0; } 60% { opacity: 1; } 97% { opacity: 0; } }
+    .s6 { animation-name: k6; } @keyframes k6 { 0% { opacity: 0; } 68% { opacity: 1; } 97% { opacity: 0; } }
+    .s7 { animation-name: k7; } @keyframes k7 { 0% { opacity: 0; } 90% { opacity: 1; } 97% { opacity: 0; } }
+    .blink { animation: blink 1s steps(1, end) infinite; }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .s, .blink { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1a2e"/><stop offset="1" stop-color="#16294a"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2f49"/><stop offset="1" stop-color="#1a2740"/></linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/></filter>
+  </defs>
+  <rect width="980" height="395" rx="16" fill="url(#bg)"/>
+  <rect x="12" y="12" width="956" height="371" rx="12" fill="#0f1826" stroke="#2f4364" filter="url(#sh)"/>
+  <path d="M12 24 A12 12 0 0 1 24 12 H956 A12 12 0 0 1 968 24 V46 H12 Z" fill="url(#bar)"/>
+  <circle cx="34" cy="29" r="6" fill="#ff6f7d"/><circle cx="54" cy="29" r="6" fill="#ffb84d"/><circle cx="74" cy="29" r="6" fill="#5ee6a0"/>
+  <text x="490" y="34" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="13" fill="#b9c9e2" text-anchor="middle">desktop — telegram-snap-webview-fix: undo</text>
+  <g font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" font-size="13" fill="#e6e1ff">
+    <g class="s s1">
+      <text x="26" y="74" xml:space="preserve"><tspan fill="#5ee6a0">$ </tspan>bash rollback.sh</text>
+    </g>
+    <g class="s s2">
+      <text x="26" y="93" xml:space="preserve">removed '~/.local/share/applications/telegram-desktop_telegram-desktop.desktop'</text>
+      <text x="26" y="112" xml:space="preserve">removed '~/.local/bin/telegram-snap-webview-fix'</text>
+      <text x="26" y="131" xml:space="preserve">removed '~/snap/telegram-desktop/common/webkit6-block/libwebkitgtk-6.0.so.4'</text>
+      <text x="26" y="150" xml:space="preserve">removed '~/snap/telegram-desktop/common/webkit6-block/stub.c'</text>
+      <text x="26" y="169" xml:space="preserve">removed directory '~/snap/telegram-desktop/common/webkit6-block'</text>
+    </g>
+    <g class="s s3">
+      <text x="26" y="188" xml:space="preserve">removed '~/.config/autostart/telegram-snap-webview-fix.desktop'</text>
+      <text x="26" y="207" xml:space="preserve">Autostart went through the launcher; turn it on again in Telegram: Settings -&gt; Advanced -&gt; Launch at system</text>
+      <text x="26" y="226" xml:space="preserve">startup.</text>
+    </g>
+    <g class="s s4">
+      <text x="26" y="245" xml:space="preserve"><tspan fill="#5ee6a0">Done.</tspan> Restart Telegram; Mini Apps show the WebView error again, as before the fix.</text>
+    </g>
+    <g class="s s5">
+      <text x="26" y="274" xml:space="preserve"><tspan fill="#5ee6a0">$ </tspan>bash install.sh --check</text>
+    </g>
+    <g class="s s6">
+      <text x="26" y="293" xml:space="preserve">  snap  telegram-desktop 7.5.2 (rev 9999)</text>
+      <text x="26" y="312" xml:space="preserve"><tspan fill="#ff6f7d">  FAIL  </tspan>stub missing: ~/snap/telegram-desktop/common/webkit6-block/libwebkitgtk-6.0.so.4</text>
+      <text x="26" y="331" xml:space="preserve"><tspan fill="#ff6f7d">  FAIL  </tspan>launcher missing</text>
+      <text x="26" y="350" xml:space="preserve"><tspan fill="#ff6f7d">  FAIL  </tspan>menu entry does not use the launcher</text>
+    </g>
+    <g class="s s7"><text x="26" y="369" fill="#5ee6a0">$</text><rect class="blink" x="42" y="358" width="8" height="15" fill="#e6e1ff"/></g>
+  </g>
+</svg>

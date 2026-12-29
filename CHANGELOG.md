@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README: a detailed scheme of the fix, terminal pictures of install, check and undo, local badges. No code changes.
+
 ## 1.0.0 — 2026-12-16
 
 First public version. The fix has run on Ubuntu 26.04 (GNOME, Wayland, NVIDIA) since 2026-11-25 and survived snap updates 7.4.6 → 7.5.2.
