@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="692" viewBox="0 0 1280 692">
+  <!-- From install.sh, telegram-snap-webview-fix, stub.c and README.md; a drawing, not a screenshot -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1a2e"/><stop offset="0.6" stop-color="#12203a"/><stop offset="1" stop-color="#16294a"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2c48"/><stop offset="1" stop-color="#172439"/></linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#243855"/><stop offset="1" stop-color="#1f2f49"/></linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#2aabee"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#e2557a"/></linearGradient>
+    <linearGradient id="cool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#2aabee"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff" opacity="0.13"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+    <marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker>
+    <marker id="aO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker>
+    <marker id="aP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker>
+    <marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6f7d"/></marker>
+  </defs>
+  <rect width="1280" height="692" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="692" rx="16" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif" fill="#f1eeff">
+<text x="40" y="48" font-size="26" font-weight="bold" fill="#ffffff">Where the fix sits</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#8fa6c8">from the click in the menu to the Mini App · everything lives in your home folder</text>
+<rect x="30" y="104" width="370" height="560" rx="13" fill="url(#card)" stroke="#4aa8ff" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="50" y="134" font-size="17" font-weight="bold" fill="#ffffff">Start of Telegram</text>
+<text x="50" y="154" font-size="12.5" fill="#8fa6c8">menu, tg:// links and autostart</text>
+<rect x="46" y="172" width="338" height="92" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="70" cy="218" r="16" fill="#7cc4ff" fill-opacity="0.2"/>
+<text x="70" y="224" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">📋</tspan></text>
+<text x="96" y="205.5" font-size="14.5" font-weight="bold" fill="#ffffff">Menu entry in your home folder</text>
+<text x="96" y="223.5" font-size="12.5" fill="#b9c9e2">same file name: overrides the system one</text>
+<text x="96" y="240.5" font-size="11.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">Exec=…/telegram-snap-webview-fix -- %U</text>
+<rect x="46" y="290" width="338" height="92" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="70" cy="336" r="16" fill="#ffb84d" fill-opacity="0.2"/>
+<text x="70" y="342" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🚀</tspan></text>
+<text x="96" y="323.5" font-size="14.5" font-weight="bold" fill="#ffffff">Launcher</text>
+<text x="96" y="341.5" font-size="11.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">~/.local/bin/telegram-snap-webview-fix</text>
+<text x="96" y="358.5" font-size="12.5" fill="#b9c9e2">calls snap run --shell with your arguments</text>
+<rect x="46" y="408" width="338" height="92" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="70" cy="454" r="16" fill="#c49bff" fill-opacity="0.2"/>
+<text x="70" y="460" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">📦</tspan></text>
+<text x="96" y="441.5" font-size="14.5" font-weight="bold" fill="#ffffff">snap run --shell</text>
+<text x="96" y="459.5" font-size="12.5" fill="#b9c9e2">an outer LD_LIBRARY_PATH is dropped,</text>
+<text x="96" y="476.5" font-size="12.5" fill="#b9c9e2">so it is set inside the sandbox</text>
+<rect x="46" y="526" width="338" height="110" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="70" cy="581" r="16" fill="#5ee6a0" fill-opacity="0.2"/>
+<text x="70" y="587" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🧷</tspan></text>
+<text x="96" y="559.75" font-size="14.5" font-weight="bold" fill="#ffffff">Library path</text>
+<text x="96" y="577.75" font-size="11.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">LD_LIBRARY_PATH=</text>
+<text x="96" y="594.75" font-size="11.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">  $SNAP_USER_COMMON/webkit6-block:…</text>
+<text x="96" y="611.75" font-size="12.5" fill="#b9c9e2">the folder survives snap updates</text>
+<path d="M215 264 V288" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#aB)"/>
+<path d="M215 382 V406" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#aB)"/>
+<path d="M215 500 V524" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#aB)"/>
+<rect x="450" y="104" width="370" height="560" rx="13" fill="url(#card)" stroke="#7cc4ff" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="470" y="134" font-size="17" font-weight="bold" fill="#ffffff">Inside the snap</text>
+<text x="470" y="154" font-size="12.5" fill="#8fa6c8">you open a Mini App</text>
+<rect x="466" y="172" width="338" height="92" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="490" cy="218" r="16" fill="#7cc4ff" fill-opacity="0.2"/>
+<text x="490" y="224" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">💬</tspan></text>
+<text x="516" y="205.5" font-size="14.5" font-weight="bold" fill="#ffffff">telegram-desktop</text>
+<text x="516" y="223.5" font-size="12.5" fill="#b9c9e2">the binary is linked with GTK 3</text>
+<text x="516" y="240.5" font-size="12.5" fill="#b9c9e2">starts a helper for the Mini App</text>
+<rect x="466" y="290" width="338" height="92" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="490" cy="336" r="16" fill="#c49bff" fill-opacity="0.2"/>
+<text x="490" y="342" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🪟</tspan></text>
+<text x="516" y="323.5" font-size="14.5" font-weight="bold" fill="#ffffff">The same binary again</text>
+<text x="516" y="341.5" font-size="11.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">telegram-desktop -webviewhelper</text>
+<text x="516" y="358.5" font-size="12.5" fill="#b9c9e2">GTK 3 is already loaded in it</text>
+<rect x="466" y="408" width="338" height="92" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="490" cy="454" r="16" fill="#ffb84d" fill-opacity="0.2"/>
+<text x="490" y="460" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🔎</tspan></text>
+<text x="516" y="441.5" font-size="14.5" font-weight="bold" fill="#ffffff">Looks for WebKit with dlopen()</text>
+<text x="516" y="459.5" font-size="11.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">libwebkitgtk-6.0 → libwebkit2gtk-4.1</text>
+<text x="516" y="476.5" font-size="11.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">→ libwebkit2gtk-4.0</text>
+<rect x="466" y="526" width="338" height="110" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="490" cy="581" r="16" fill="#5ee6a0" fill-opacity="0.2"/>
+<text x="490" y="587" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🧩</tspan></text>
+<text x="516" y="559.75" font-size="14.5" font-weight="bold" fill="#ffffff">Fix: a stub is found first</text>
+<text x="516" y="577.75" font-size="11.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">webkit6-block/libwebkitgtk-6.0.so.4</text>
+<text x="516" y="594.75" font-size="12.5" fill="#b9c9e2">needs a library that does not exist,</text>
+<text x="516" y="611.75" font-size="12.5" fill="#b9c9e2">so dlopen() fails, on purpose</text>
+<path d="M635 264 V288" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#aB)"/>
+<path d="M635 382 V406" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#aB)"/>
+<path d="M635 500 V524" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#aB)"/>
+<path d="M384 581 H418 V218 H464" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#aB)"/>
+<circle cx="418" cy="400" r="11" fill="#7cc4ff"/><text x="418" y="404" font-size="12" font-weight="bold" fill="#0e1a2e" text-anchor="middle">1</text>
+<rect x="870" y="104" width="380" height="248" rx="13" fill="url(#card)" stroke="#ff6f7d" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="890" y="134" font-size="17" font-weight="bold" fill="#ff6f7d">Without the fix</text>
+<rect x="886" y="150" width="348" height="82" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="910" cy="191" r="16" fill="#ff6f7d" fill-opacity="0.2"/>
+<text x="910" y="197" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">💥</tspan></text>
+<text x="936" y="178.5" font-size="14.5" font-weight="bold" fill="#ffffff">GTK 4 WebKit loads first</text>
+<text x="936" y="196.5" font-size="12.5" fill="#b9c9e2">GTK 4 meets GTK 3 in one process,</text>
+<text x="936" y="213.5" font-size="12.5" fill="#b9c9e2">the helper dies in gtk_init</text>
+<rect x="886" y="250" width="348" height="82" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="910" cy="291" r="16" fill="#ff6f7d" fill-opacity="0.2"/>
+<text x="910" y="297" font-size="16" text-anchor="middle" fill="#f1eeff">⬜</text>
+<text x="936" y="287.25" font-size="14.5" font-weight="bold" fill="#ffffff">Empty window</text>
+<text x="936" y="305.25" font-size="11.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">Could not initialize WebView</text>
+<path d="M1060 232 V248" fill="none" stroke="#ff6f7d" stroke-width="2.4" marker-end="url(#aR)"/>
+<rect x="870" y="384" width="380" height="280" rx="13" fill="url(#card)" stroke="#5ee6a0" stroke-opacity="0.8" filter="url(#sh)"/>
+<text x="890" y="414" font-size="17" font-weight="bold" fill="#5ee6a0">With the fix</text>
+<rect x="886" y="430" width="348" height="82" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="910" cy="471" r="16" fill="#5ee6a0" fill-opacity="0.2"/>
+<text x="910" y="477" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">✅</tspan></text>
+<text x="936" y="458.5" font-size="14.5" font-weight="bold" fill="#ffffff">libwebkit2gtk-4.1 loads</text>
+<text x="936" y="476.5" font-size="12.5" fill="#b9c9e2">GTK 3, already inside the snap</text>
+<text x="936" y="493.5" font-size="12.5" fill="#b9c9e2">matches the GTK 3 binary</text>
+<rect x="886" y="530" width="348" height="106" rx="10" fill="url(#blk)" stroke="#2f4364" filter="url(#sh)"/>
+<circle cx="910" cy="583" r="16" fill="#5ee6a0" fill-opacity="0.2"/>
+<text x="910" y="589" font-size="16" text-anchor="middle" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🎉</tspan></text>
+<text x="936" y="570.5" font-size="14.5" font-weight="bold" fill="#ffffff">The Mini App opens</text>
+<text x="936" y="588.5" font-size="12.5" fill="#b9c9e2">snap not changed, no sudo</text>
+<text x="936" y="605.5" font-size="11.5" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" fill="#ffe08a">undo: bash rollback.sh</text>
+<path d="M1060 512 V528" fill="none" stroke="#5ee6a0" stroke-width="2.4" marker-end="url(#aG)"/>
+<path d="M804 454 H842 V228 H868" fill="none" stroke="#ff6f7d" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#aR)"/>
+<path d="M804 581 H842 V524 H868" fill="none" stroke="#5ee6a0" stroke-width="2.4" marker-end="url(#aG)"/>
+<circle cx="842" cy="340" r="11" fill="#ff6f7d"/><text x="842" y="344" font-size="12" font-weight="bold" fill="#0e1a2e" text-anchor="middle">!</text>
+<circle cx="842" cy="552" r="11" fill="#5ee6a0"/><text x="842" y="556" font-size="12" font-weight="bold" fill="#0e1a2e" text-anchor="middle">2</text>
+  </g>
+</svg>
