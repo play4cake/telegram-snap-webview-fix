@@ -89,12 +89,16 @@ Then quit Telegram from the tray menu (**Quit**, not the window cross) and start
 ## ✅ Check
 
 ```sh
-bash install.sh --check                         # changes nothing
-journalctl --user --since '-5min' | grep 'GTK 2/3'   # must print nothing
-pgrep -af 'webkit2gtk-4.1/WebKit'               # WebKit processes while a Mini App is open
+bash install.sh --check
+journalctl --user --since '-5min' | grep 'GTK 2/3'
+pgrep -af 'webkit2gtk-4.1/WebKit'
 ```
 
-Open any Mini App. `--check` tells you if the stub, the launcher and the menu entry are in place.
+- `install.sh --check` tells you if the stub, the launcher and the menu entry are in place. It changes nothing.
+- `journalctl` must print nothing.
+- `pgrep` shows the WebKit processes while a Mini App is open.
+
+Then open any Mini App.
 
 <p align="center"><img src="docs/terminal-install.svg" alt="Terminal (drawing): install.sh builds the stub, installs the launcher and the menu entry, moves the autostart; --check reports three times ok; no GTK 2/3 errors in the journal" width="90%"><br><sub>The home folder is shortened to <code>~</code>, the snap revision is an example</sub></p>
 
@@ -153,8 +157,8 @@ Mini App (боты, кошельки, игры) в **snap**-версии Telegra
 ## 🧠 Причина
 
 1. Бинарник snap слинкован с **GTK 3** (`readelf -d /snap/telegram-desktop/current/usr/bin/telegram-desktop | grep gtk`).
-2. Mini App показывает процесс-помощник — **тот же бинарник** с ключом `-webviewhelper`, поэтому GTK 3 в нём уже загружен.
-3. Помощник ищет WebKit по порядку: `libwebkitgtk-6.0.so.4` (GTK 4) → `libwebkit2gtk-4.1.so.0` (GTK 3) → `libwebkit2gtk-4.0.so.37`. В рантайме `gnome-core26` есть и GTK 4, и GTK 3, берётся первая — процесс падает в `gtk_init`.
+2. Mini App показывает процесс-помощник. Это **тот же бинарник** с ключом `-webviewhelper`, поэтому GTK 3 в нём уже загружен.
+3. Помощник ищет WebKit по порядку: `libwebkitgtk-6.0.so.4` (GTK 4) → `libwebkit2gtk-4.1.so.0` (GTK 3) → `libwebkit2gtk-4.0.so.37`. В рантайме `gnome-core26` есть WebKit и для GTK 4, и для GTK 3, поэтому берётся первая библиотека, и процесс падает в `gtk_init`.
 
 Права snap, рендер через CPU, XWayland и `GTK_MODULES=` **не помогают**: падение происходит при загрузке библиотек, до любой отрисовки.
 
@@ -163,8 +167,8 @@ Mini App (боты, кошельки, игры) в **snap**-версии Telegra
 **Решение:** подставить впереди «сломанную» `libwebkitgtk-6.0.so.4`. Она зависит от несуществующей библиотеки, `dlopen()` падает, и Telegram переходит на `libwebkit2gtk-4.1`, которая уже есть внутри snap.
 
 Две тонкости:
-- snap-confine — setuid и **выбрасывает** внешний `LD_LIBRARY_PATH`, поэтому обёртка задаёт его внутри песочницы через `snap run --shell`.
-- Внутри snap `$HOME` — это `~/snap/telegram-desktop/<ревизия>`, поэтому заглушка лежит в `~/snap/telegram-desktop/common`: путь не меняется при обновлениях.
+- snap-confine работает как setuid и **выбрасывает** внешний `LD_LIBRARY_PATH`, поэтому обёртка задаёт его внутри песочницы через `snap run --shell`.
+- Внутри snap `$HOME` указывает на `~/snap/telegram-desktop/<ревизия>`, поэтому заглушка лежит в `~/snap/telegram-desktop/common`: путь не меняется при обновлениях.
 
 <p align="center"><img src="docs/fix-in-detail.png" alt="Весь путь: ярлык, обёртка, snap run --shell, путь к библиотекам, telegram-desktop, помощник webview, поиск WebKit; без фикса — пустое окно, с фиксом — libwebkit2gtk-4.1 и рабочий Mini App" width="100%"></p>
 
@@ -183,7 +187,7 @@ bash install.sh
 |---|---|
 | собирает заглушку из `stub.c` и проверяет, что она **не** загружается | `~/snap/telegram-desktop/common/webkit6-block/` |
 | ставит обёртку запуска | `~/.local/bin/telegram-snap-webview-fix` |
-| копирует ярлык snap с `Exec=` на обёртку (имя файла то же — он перекрывает системный; ссылки `tg://` тоже идут через него) | `~/.local/share/applications/` |
+| копирует ярлык snap с `Exec=` на обёртку (имя файла то же, поэтому он перекрывает системный; ссылки `tg://` тоже идут через него) | `~/.local/share/applications/` |
 | переносит автозапуск Telegram на обёртку, если он был включён | `~/.config/autostart/` |
 
 Затем закройте Telegram через меню в трее (**Выход**, а не крестик окна) и запустите из меню приложений.
@@ -192,14 +196,18 @@ bash install.sh
 ## ✅ Проверка
 
 ```sh
-bash install.sh --check                         # ничего не меняет
-journalctl --user --since '-5min' | grep 'GTK 2/3'   # должно быть пусто
-pgrep -af 'webkit2gtk-4.1/WebKit'               # процессы WebKit при открытом Mini App
+bash install.sh --check
+journalctl --user --since '-5min' | grep 'GTK 2/3'
+pgrep -af 'webkit2gtk-4.1/WebKit'
 ```
 
-Откройте любой Mini App. `--check` скажет, на месте ли заглушка, обёртка и ярлык.
+- `install.sh --check` скажет, на месте ли заглушка, обёртка и ярлык. Он ничего не меняет.
+- `journalctl` не должен ничего вывести.
+- `pgrep` показывает процессы WebKit, пока открыт Mini App.
 
-<p align="center"><img src="docs/terminal-install.svg" alt="Терминал (рисунок): install.sh собирает заглушку, ставит обёртку и ярлык, переносит автозапуск; --check три раза отвечает ok; в журнале нет ошибок GTK 2/3" width="90%"><br><sub>Домашняя папка сокращена до <code>~</code>, ревизия snap — пример</sub></p>
+Потом откройте любой Mini App.
+
+<p align="center"><img src="docs/terminal-install.svg" alt="Терминал (рисунок): install.sh собирает заглушку, ставит обёртку и ярлык, переносит автозапуск; --check три раза отвечает ok; в журнале нет ошибок GTK 2/3" width="90%"><br><sub>Домашняя папка сокращена до <code>~</code>, ревизия snap взята для примера</sub></p>
 
 <a id="ru-undo"></a>
 ## ↩️ Откат
@@ -217,9 +225,9 @@ bash rollback.sh
 
 - Работает, только если Telegram запущен **из меню или через обёртку**. Команда `telegram-desktop` в терминале запускает без фикса.
 - Если после обновления snap ошибка вернулась, проверьте: порядок библиотек в `lib_webview` Telegram, есть ли ещё `webkit2gtk-4.1` в рантайме (`ls /snap/telegram-desktop/current/gnome-platform/usr/lib/x86_64-linux-gnu | grep webkit`) и не изменилась ли строка `Exec=` в системном ярлыке (`install.sh` остановится и скажет об этом).
-- Если Telegram соберут без GTK 3 или исправят порядок загрузки — фикс не нужен: `bash rollback.sh`.
+- Если Telegram соберут без GTK 3 или исправят порядок загрузки, фикс не нужен: `bash rollback.sh`.
 - Альтернатива: Flatpak `org.telegram.desktop` с Flathub (другая сборка и другая папка сессии).
-- Картинки в `docs/` — рисунки, а не скриншоты.
+- Картинки в `docs/` нарисованы, это не скриншоты.
 
 <a id="ru-safety"></a>
 ## 🔒 Безопасность
