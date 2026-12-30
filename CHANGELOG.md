@@ -3,6 +3,7 @@
 ## Unreleased
 
 - README: a detailed scheme of the fix, terminal pictures of install, check and undo, local badges. No code changes.
+- README: no comments inside code blocks, the explanations are under them. Documentation only.
 
 ## 1.0.0 — 2026-12-16
 
