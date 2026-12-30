@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Removes everything install.sh added. The snap itself is not touched.
-# Usage:  bash rollback.sh
+# EN: Removes everything install.sh added. The snap itself is not touched.
+#   Usage:  bash rollback.sh
+# RU: Удаляет всё, что добавил install.sh. Сам snap не трогается.
+#   Запуск: bash rollback.sh
 set -euo pipefail
 [[ $EUID -ne 0 ]] || { echo "Run as your own user, not root" >&2; exit 1; }
 
@@ -8,7 +10,8 @@ set -euo pipefail
 
 USER_AUTOSTART="$HOME/.config/autostart/telegram-snap-webview-fix.desktop"
 USER_DESKTOP="$HOME/.local/share/applications/telegram-desktop_telegram-desktop.desktop"
-# Remove the menu entry only if install.sh wrote it (marker line); never a file the user made.
+# EN: Remove the menu entry only if install.sh wrote it (marker line); never a file the user made.
+# RU: Пункт меню удаляется, только если его записал install.sh (строка-метка); файл пользователя не удаляется никогда.
 if [[ -f $USER_DESKTOP ]]; then
   if grep -q '^# Copy of the snap.s launcher that starts Telegram through' "$USER_DESKTOP"; then
     rm -fv "$USER_DESKTOP"

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Draws docs/*.svg (banner, before/after, how it works, social preview). These are drawings, not screenshots.
-Run: python3 -I tools/make-previews.py && tools/render-images.sh   (needs Chrome/Chromium)"""
+"""EN: Draws docs/*.svg (banner, before/after, how it works, social preview). These are drawings, not screenshots.
+  Run: python3 -I tools/make-previews.py && tools/render-images.sh   (needs Chrome/Chromium)
+RU: Рисует docs/*.svg (баннер, до и после, как это работает, картинка для соцсетей). Это рисунки, не снимки экрана.
+  Запуск: python3 -I tools/make-previews.py && tools/render-images.sh   (нужен Chrome/Chromium)
+"""
 import os
 
 BG1, BG2, WIN, BAR, LINE = "#0e1a2e", "#16294a", "#17212f", "#1f2c40", "#2c3d57"
@@ -25,7 +28,9 @@ def svg(w, h, body):
 
 
 def plane(cx, cy, s=1.0, fill=TG):
-    """Paper-plane mark (own drawing, not a logo)."""
+    """EN: Paper-plane mark (own drawing, not a logo).
+    RU: Знак «бумажный самолётик» (свой рисунок, не логотип).
+    """
     p = [(-40, -2), (40, -34), (22, 34), (2, 14), (-10, 30), (-12, 8)]
     d = "M" + " L".join(f"{cx + x*s:.1f} {cy + y*s:.1f}" for x, y in p) + "Z"
     return f'<path d="{d}" fill="{fill}"/><path d="M{cx-12*s:.1f} {cy+8*s:.1f} L{cx+40*s:.1f} {cy-34*s:.1f}" stroke="{BG1}" stroke-width="{2.5*s:.1f}" fill="none"/>'
@@ -59,11 +64,11 @@ def social():
 def before_after():
     W, H = 1280, 520
     b = t(640, 50, "The same Mini App, before and after", 28, FG, 700, "middle")
-    # before
+    # before · до
     bd = t(320, 250, "Could not initialize WebView", 24, BAD, 600, "middle") + t(320, 290, "Inter-process communication failure", 16, DIM, 500, "middle")
     b += window(60, 90, 520, 330, "Mini App", bd, False)
     b += t(320, 455, "Before", 20, BAD, 700, "middle") + t(320, 482, "GTK 4 WebKit is loaded into a GTK 3 process", 15, DIM, 500, "middle")
-    # after
+    # after · после
     ad = f'<rect x="720" y="150" width="440" height="40" rx="8" fill="{BAR}"/>' + t(740, 176, "Bot menu", 16, FG, 600)
     for i, s in enumerate(("Wallet", "Games", "Stickers", "Support")):
         ad += f'<rect x="720" y="{205+i*50}" width="440" height="40" rx="8" fill="{BAR}"/>' + t(740, 231 + i * 50, s, 16, FG, 500)
