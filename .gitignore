@@ -1,18 +1,18 @@
-# editors / OS
+# editors / OS · редакторы / система
 .vscode/
 .idea/
 Thumbs.db
 .DS_Store
-# python
+# python · питон
 __pycache__/
 *.pyc
-# leftovers
+# leftovers · остатки
 *.bak
 *.old
 *.save
 *~
 *.sw?
 *.tmp
-# compiled stub (built on your machine by install.sh, never committed)
+# compiled stub (built on your machine by install.sh, never committed) · собранная заглушка (её собирает install.sh у вас, в git не попадает)
 *.so
 *.so.*

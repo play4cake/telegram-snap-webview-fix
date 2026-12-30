@@ -1,15 +1,26 @@
 #!/usr/bin/env bash
-# Telegram (snap): fixes Mini Apps that show "Could not initialize WebView". See README.md.
+# EN: Telegram (snap): fixes Mini Apps that show "Could not initialize WebView". See README.md.
 #
-# Everything lands in your home folder, no sudo needed:
-#   1) builds a stub libwebkitgtk-6.0.so.4 (needs gcc) -> ~/snap/telegram-desktop/common/webkit6-block/
-#   2) the launcher                                       -> ~/.local/bin/telegram-snap-webview-fix
-#   3) a copy of the snap's .desktop file with Exec= on the launcher -> ~/.local/share/applications/
-#   4) if Telegram autostart is on, moves it to the launcher
+#   Everything lands in your home folder, no sudo needed:
+#     1) builds a stub libwebkitgtk-6.0.so.4 (needs gcc) -> ~/snap/telegram-desktop/common/webkit6-block/
+#     2) the launcher                                       -> ~/.local/bin/telegram-snap-webview-fix
+#     3) a copy of the snap's .desktop file with Exec= on the launcher -> ~/.local/share/applications/
+#     4) if Telegram autostart is on, moves it to the launcher
 #
-# Usage:  bash install.sh           install
-#         bash install.sh --check   show the current state, change nothing
-# Undo:   bash rollback.sh
+#   Usage:  bash install.sh           install
+#           bash install.sh --check   show the current state, change nothing
+#   Undo:   bash rollback.sh
+# RU: Telegram (snap): исправляет Mini Apps, которые показывают "Could not initialize WebView". См. README.md.
+#
+#   Всё ставится в вашу домашнюю папку, sudo не нужен:
+#     1) собирает заглушку libwebkitgtk-6.0.so.4 (нужен gcc) -> ~/snap/telegram-desktop/common/webkit6-block/
+#     2) запускающий скрипт                                   -> ~/.local/bin/telegram-snap-webview-fix
+#     3) копия файла .desktop из snap, где Exec= ведёт на этот скрипт -> ~/.local/share/applications/
+#     4) если автозапуск Telegram включён, переводит его на этот скрипт
+#
+#   Запуск:  bash install.sh           установить
+#            bash install.sh --check   показать текущее состояние, ничего не менять
+#   Откат:   bash rollback.sh
 set -euo pipefail
 cd "$(dirname "$0")"
 [[ $EUID -ne 0 ]] || { echo "Run as your own user, not root" >&2; exit 1; }
@@ -25,7 +36,8 @@ USER_DESKTOP="$HOME/.local/share/applications/$APP"
 SNAP_AUTOSTART="$HOME/snap/telegram-desktop/current/.config/autostart/$APP"
 USER_AUTOSTART="$HOME/.config/autostart/telegram-snap-webview-fix.desktop"
 
-# the stub must NOT load: that is the whole trick
+# EN: the stub must NOT load: that is the whole trick
+# RU: заглушка НЕ должна загружаться: в этом весь приём
 stub_fails_to_load() {
   python3 -I -c "import ctypes,sys
 try: ctypes.CDLL(sys.argv[1])
@@ -76,7 +88,8 @@ mkdir -p "$(dirname "$USER_DESKTOP")"
 grep -q "^Exec=$WRAPPER" "$USER_DESKTOP" || { rm -f "$USER_DESKTOP"; echo "ERROR: the Exec= line in $SYS_DESKTOP is different; edit the menu entry by hand" >&2; exit 1; }
 if command -v update-desktop-database >/dev/null; then update-desktop-database "$HOME/.local/share/applications" || true; fi
 
-# The autostart switch inside Telegram goes through snap userd and never sees the launcher.
+# EN: The autostart switch inside Telegram goes through snap userd and never sees the launcher.
+# RU: Переключатель автозапуска внутри Telegram работает через snap userd и о нашем скрипте не знает.
 if [[ -e $SNAP_AUTOSTART ]]; then
   echo "==> autostart is on in Telegram, moving it to the launcher"
   mkdir -p "$(dirname "$USER_AUTOSTART")"
